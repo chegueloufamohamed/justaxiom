@@ -16,10 +16,14 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- One fixed scene behind the whole page. The logo is a separate picture in the hero. -->
+  <div class="scene" aria-hidden="true"><img src="assets/scene.webp" width="1586" height="992" alt="" fetchpriority="high"></div>
 
   <!-- Gradients shared by every ribbon drawing on the page -->
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -41,10 +45,7 @@
 
   <main id="main">
     <section class="hero">
-      <picture>
-        <source media="(max-width: 860px)" srcset="assets/hero-phone.webp" width="816" height="760">
-        <img src="assets/hero-wide.webp" width="1586" height="992" alt="The Axiom logo in a dark hall, in front of a giant ribbon-shaped A lit in blue and violet" fetchpriority="high">
-      </picture>
+      <img class="wordmark" src="assets/wordmark.webp" width="655" height="200" alt="Axiom, marketing and business development">
       <div class="intro">
         <h1>Everything your business needs to grow, in one team</h1>
         <div>
@@ -94,7 +95,6 @@
     </section>
 
     <section class="closing">
-      <img src="assets/detail.webp" width="772" height="894" alt="" loading="lazy">
       <div>
         <h2>An axiom is a truth you can build on</h2>
         <p>That is how we work. We find what is true about your market and your customers, then build everything else on it.</p>
@@ -107,5 +107,29 @@
     <p>© 2026 Axiom. Marketing and business development.</p>
     <a href="#main">Back to top</a>
   </footer>
+
+  <script>
+  {
+    const root = document.documentElement;
+    // Tells the header and the phone dimming how far the first screen has scrolled away.
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const seen = Math.min(1, Math.max(0, scrollY / (innerHeight * .6)));
+      root.style.setProperty("--seen", seen.toFixed(3));
+      root.classList.toggle("scrolled", scrollY > 24);
+    };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", update);
+    update();
+
+    // Content appears as it scrolls into view.
+    const items = document.querySelectorAll(".services h2, article, .approach h2, .approach svg, .approach li, .closing div");
+    const watcher = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("shown"); watcher.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -12% 0px" });
+    for (const el of items) { el.classList.add("reveal"); watcher.observe(el); }
+  }
+  </script>
 </body>
 </html>
