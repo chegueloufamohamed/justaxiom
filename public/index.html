@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,10 @@
 
   <main id="main">
     <section class="hero">
-      <img src="assets/hero.webp" width="968" height="568" alt="The Axiom logo in blue and violet metal, standing on a dark reflective floor" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/hero-phone.webp" width="816" height="760">
+        <img src="assets/hero-wide.webp" width="1586" height="992" alt="The Axiom logo in a dark hall, in front of a giant ribbon-shaped A lit in blue and violet" fetchpriority="high">
+      </picture>
       <div class="intro">
         <h1>Everything your business needs to grow, in one team</h1>
         <div>
