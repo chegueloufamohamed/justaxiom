@@ -142,7 +142,29 @@ nav a:hover { color: #fff; }
   height: auto;
   opacity: calc(1 - 1.5 * var(--seen));
 }
-.intro > * { width: calc(50% - 56px); }
+/* The signature starts above the A of the logo and uses the same picture units. */
+.signature {
+  position: absolute;
+  right: calc(var(--w) * .302);
+  top: calc(var(--y) + var(--w) * .2308);
+  width: calc(var(--w) * .203);
+  max-width: none;
+  overflow: visible;
+  fill: url(#ink);
+  opacity: calc(1 - 1.5 * var(--seen));
+}
+.signature mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 2;
+  animation: write 1.5s .9s cubic-bezier(.45, .1, .4, 1) backwards;
+}
+#pen-u path { animation-duration: .7s; animation-delay: 2.35s; }
+#pen-s path { animation-duration: .6s; animation-delay: 3s; }
+#pen-t path { animation-duration: .7s; animation-delay: 3.55s; }
+#pen-t path + path { animation-duration: .35s; animation-delay: 4.35s; }
+@keyframes write { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+.intro > * { width: calc(50% - 76px); }
 .intro h1 { font-size: clamp(28px, 3.7vw, 56px); margin-bottom: 20px; }
 .intro p { color: var(--soft); font-size: 18px; }
 .button {
@@ -259,5 +281,6 @@ footer {
   html { scroll-behavior: auto; }
   .neon .glow { animation: none; opacity: .8; }
   .neon .spark { display: none; }
+  .signature mask path { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
