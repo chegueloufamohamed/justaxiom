@@ -1,5 +1,6 @@
 // Moving illustrations for the services. Each scene draws on top of its photo in the
 // photo's own pixels (1254 x 960), so everything sits exactly on the screens and paper in it.
+// Media production shows the showreel video instead.
 // A scene only runs while it is on screen. With reduced motion it shows one finished frame.
 {
   const NS = "http://www.w3.org/2000/svg";
@@ -111,30 +112,6 @@
       } };
     },
 
-    media(svg, stage) {
-      const flare = add(svg, "ellipse", { cx: 232, cy: 553, rx: 330, ry: 7, fill: "url(#flare)", class: "lit" });
-      const soft = add(svg, "ellipse", { cx: 290, cy: 130, rx: 420, ry: 190, fill: "url(#softlight)", class: "lit" });
-      const dot = add(svg, "circle", { cx: 751, cy: 352, r: 5.5, fill: "#ff3346" });
-      const code = add(svg, "text", { x: 890, y: 361, "font-size": 15.5, fill: "#fff", "text-anchor": "middle", transform: "rotate(1.4 890 361)", class: "digits" });
-      const focus = add(svg, "path", { fill: "none", "stroke-width": 3, "stroke-linecap": "round" });
-      const wave = stage.querySelector(".wave"), head = stage.querySelector(".head"), time = stage.querySelector(".time");
-      const bars = Array.from({ length: 56 }, (_, i) => { const b = document.createElement("i"); b.style.height = 18 + 78 * Math.abs(Math.sin(i * .53) * Math.sin(i * .17 + 1) + .22 * Math.sin(i * 2.1)) + "%"; wave.append(b); return b; });
-      const two = n => String(Math.floor(n)).padStart(2, "0");
-      return { length: 12, rest: 9, draw(t) {
-        const s = 86 + t, tc = `00:${two(s / 60)}:${two(s % 60)}:${two(s % 1 * 24)}`;
-        code.textContent = time.textContent = tc;
-        dot.setAttribute("opacity", .55 + .45 * Math.cos(t * 3.14));
-        soft.setAttribute("opacity", .45 + .3 * Math.sin(t * .9));
-        set(flare, { opacity: .55 + .4 * Math.sin(t * 1.3), rx: 300 + 60 * Math.sin(t * 1.3) });
-        // The focus frame hunts for the car, then locks.
-        const f = t % 6, k = step(f, .3, 2.2), hunt = (1 - k) * 34 + (f < 2.6 ? 5 * Math.sin(f * 9) * (1 - k) : 0);
-        const l = 762 - hunt * .9, r = 1000 + hunt * .4, a = 208 - hunt * .8, b = 306 + hunt * .5, q = 20;
-        set(focus, { d: `M${l} ${a + q}V${a}H${l + q}M${r - q} ${a + 5}H${r}V${a + q + 5}M${r + 2} ${b - q}V${b}H${r - q}M${l + q} ${b}H${l + 3}V${b - q}`, stroke: k > .97 ? "#5fe0ff" : "#fff", opacity: f > 5.4 ? (6 - f) / .6 : Math.min(1, f * 4) });
-        const p = t / 12; head.style.left = p * 100 + "%";
-        bars.forEach((b, i) => b.classList.toggle("on", i / 56 < p));
-      } };
-    },
-
     website(svg, stage) {
       const defs = add(svg, "defs");
       const screen = surface([190, 163], [977, 68], [923, 701], [136, 696]);
@@ -225,6 +202,40 @@
   };
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // The production showreel: plays while it is on screen, unless the visitor paused it.
+  // With reduced motion it waits for the play button.
+  const showreel = stage => {
+    const video = stage.querySelector(".reel"), button = stage.querySelector(".play");
+    const wave = stage.querySelector(".wave"), head = stage.querySelector(".head"), time = stage.querySelector(".time");
+    const bars = Array.from({ length: 56 }, (_, i) => { const b = document.createElement("i"); b.style.height = 18 + 78 * Math.abs(Math.sin(i * .53) * Math.sin(i * .17 + 1) + .22 * Math.sin(i * 2.1)) + "%"; wave.append(b); return b; });
+    let wanted = !still.matches, visible = false, frame = 0;
+    video.muted = true;
+    const follow = () => {
+      const p = video.duration ? video.currentTime / video.duration : 0;
+      time.textContent = "00:" + String(Math.floor(video.currentTime)).padStart(2, "0");
+      head.style.left = p * 100 + "%";
+      bars.forEach((b, i) => b.classList.toggle("on", i / 56 < p));
+      frame = video.paused ? 0 : requestAnimationFrame(follow);
+    };
+    const label = () => {
+      stage.classList.toggle("playing", !video.paused);
+      button.setAttribute("aria-label", video.paused ? "Play the showreel" : "Pause the showreel");
+      if (!frame) follow();
+    };
+    const sync = () => {
+      if (!(wanted && visible)) return video.pause();
+      if (!video.src) video.src = innerWidth < 700 ? video.dataset.small : video.dataset.large;
+      video.play().catch(() => {});
+    };
+    video.addEventListener("play", label);
+    video.addEventListener("pause", label);
+    button.addEventListener("click", () => { wanted = video.paused; sync(); });
+    still.addEventListener("change", () => { if (still.matches) { wanted = false; sync(); } });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .15 }).observe(stage);
+  };
+  showreel(document.querySelector('[data-scene="media"]'));
+
   const active = new Set();
   let frame = 0, before = 0;
   const run = now => {
@@ -242,7 +253,7 @@
     for (const e of entries) e.isIntersecting ? active.add(e.target.state) : active.delete(e.target.state);
     wake();
   }, { threshold: .15 });
-  for (const stage of document.querySelectorAll(".stage[data-scene]")) {
+  for (const stage of document.querySelectorAll('.stage[data-scene]:not([data-scene="media"])')) {
     const svg = stage.querySelector(".over"), scene = scenes[stage.dataset.scene](svg, stage);
     const s = stage.state = { svg, scene, t: 0 };
     // The website and event scenes return to their start by themselves.

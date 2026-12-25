@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,8 +36,6 @@
       <linearGradient id="column" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdcff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#4a5bff" stop-opacity="0.7"/><stop offset="1" stop-color="#8a3dff" stop-opacity="0.25"/></linearGradient>
       <linearGradient id="paint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f8fff"/><stop offset="0.5" stop-color="#4b3df5"/><stop offset="1" stop-color="#c77bff"/></linearGradient>
       <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <radialGradient id="flare" ><stop offset="0" stop-color="#dff4ff"/><stop offset="0.3" stop-color="#4aa8ff" stop-opacity="0.6"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/></radialGradient>
-      <radialGradient id="softlight" ><stop offset="0" stop-color="#dfe8ff" stop-opacity="0.5"/><stop offset="1" stop-color="#6f8cff" stop-opacity="0"/></radialGradient>
       <linearGradient id="areaBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7dff" stop-opacity="0.55"/><stop offset="1" stop-color="#1f7dff" stop-opacity="0.04"/></linearGradient>
       <linearGradient id="areaViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4dff" stop-opacity="0.6"/><stop offset="1" stop-color="#8a4dff" stop-opacity="0.08"/></linearGradient>
       <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8cff"/><stop offset="1" stop-color="#1a4fd8"/></linearGradient>
@@ -110,8 +108,9 @@
       <article>
         <div class="words"><h3>Media production</h3><p>We plan, shoot and edit the pictures and films that show your business at its best.</p><ul><li>Video and photography</li><li>Short-form content</li><li>Motion graphics</li><li>Editing and post-production</li></ul></div>
         <div class="stage" data-scene="media">
-          <div class="picture"><img src="assets/media.webp" width="1254" height="960" alt="A camera operator filming a silver sports car in a studio lit in blue and violet" loading="lazy"><svg class="over" viewBox="0 0 1254 960" aria-hidden="true"></svg></div>
-          <div class="readout" aria-hidden="true"><div class="edit"><span class="time digits">00:01:26:14</span><div class="wave"><span class="head"></span></div></div></div>
+          <!-- The showreel has no sound. It loads and plays only when this section comes into view. -->
+          <div class="picture"><video class="reel" width="1152" height="882" poster="assets/showreel.webp" data-large="assets/showreel.mp4?v=1" data-small="assets/showreel-small.mp4?v=1" muted loop playsinline preload="none" aria-label="Showreel of our production work, ending with the Just Axiom logo"></video></div>
+          <div class="readout"><button class="play" type="button" aria-label="Play the showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.5v13l10.5-6.5z"/><path class="stop" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg></button><div class="edit" aria-hidden="true"><span class="time digits">00:00</span><div class="wave"><span class="head"></span></div></div></div>
         </div>
       </article>
       <article>
@@ -162,7 +161,7 @@
     <a href="#main">Back to top</a>
   </footer>
 
-  <script src="scenes.js?v=1"></script>
+  <script src="scenes.js?v=2"></script>
   <script>
   {
     const root = document.documentElement;
