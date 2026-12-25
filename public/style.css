@@ -153,22 +153,7 @@ nav a:hover { color: #fff; }
   fill: url(#ink);
   opacity: calc(1 - 1.5 * var(--seen));
 }
-/* The handwritten line under the logo. --em is the size of the writing. */
-.tagline {
-  --em: calc(var(--w) * .0392);
-  position: absolute;
-  right: calc(var(--w) * .0889);
-  top: calc(var(--y) + var(--w) * .4185);
-  width: calc(var(--w) * .413);
-  display: flex;
-  justify-content: center;
-  fill: url(#ink);
-  opacity: calc(1 - 1.5 * var(--seen));
-}
-.tagline svg { flex: none; width: calc(var(--em) * var(--long)); max-width: none; overflow: visible; }
-.tagline svg + svg { margin-left: calc(var(--em) * .2); }
-.tagline g path { stroke: #eceeff; stroke-width: 9; }
-.signature mask path, .tagline mask path {
+.signature mask path {
   fill: none;
   stroke: #fff;
   stroke-dasharray: 1 2;
@@ -178,7 +163,6 @@ nav a:hover { color: #fff; }
 #pen-s path { animation-duration: .6s; animation-delay: 3s; }
 #pen-t path { animation-duration: .7s; animation-delay: 3.55s; }
 #pen-t path + path { animation-duration: .35s; animation-delay: 4.35s; }
-.tagline mask path { animation-delay: var(--at); animation-duration: var(--for); animation-timing-function: linear; }
 @keyframes write { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
 .intro > * { width: calc(50% - 76px); }
 .intro h1 { font-size: clamp(28px, 3.7vw, 56px); margin-bottom: 20px; }
@@ -248,6 +232,7 @@ footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 8px 24px;
   padding-block: 28px;
   border-top: 1px solid var(--line);
@@ -260,6 +245,14 @@ footer {
 .js .reveal.shown { opacity: 1; transform: none; }
 .approach li:nth-child(2) { transition-delay: .12s; }
 .approach li:nth-child(3) { transition-delay: .24s; }
+
+/* The handwritten phrase in the footer. --em is the size of the writing. */
+.written { --em: 46px; display: flex; flex-wrap: wrap; justify-content: center; fill: #eceeff; }
+.written svg { flex: none; width: calc(var(--em) * var(--long)); overflow: visible; }
+.written g path { stroke: #eceeff; stroke-width: 9; }
+.written mask path { fill: none; stroke: #fff; stroke-dasharray: 1 2; }
+.js .written mask path { stroke-dashoffset: 1.01; }
+.js .written.writing mask path { stroke-dashoffset: 0; animation: write var(--for) var(--at) linear backwards; }
 
 /* Tall and square screens: the scene sits at the top, the hero text stands on its
    dark floor, and the scene dims while content scrolls over the ribbon. */
@@ -274,10 +267,7 @@ footer {
     mask: linear-gradient(#0000, #000 6% 76%, #0000);
   }
   .scene::after { background: linear-gradient(rgb(2 6 23 / .8), #0000 100px), rgb(2 6 23 / calc(var(--seen) * .76)); }
-  /* Two larger lines, so the handwriting stays easy to read. */
-  .tagline { --em: calc(var(--w) * .066); flex-direction: column; align-items: center; }
-  .tagline svg + svg { margin: calc(var(--em) * -.32) 0 0; }
-  .hero { align-items: start; padding-top: calc(var(--y) + var(--w) * .551 + 20px); padding-bottom: 56px; }
+  .hero { align-items: start; padding-top: calc(var(--y) + var(--w) * .4445 + 28px); padding-bottom: 56px; }
   .intro > * { width: auto; max-width: 640px; }
   .intro h1 { font-size: clamp(32px, 5vw, 48px); }
   .approach, .closing { padding-right: var(--gutter); }
@@ -300,6 +290,15 @@ footer {
   html { scroll-behavior: auto; }
   .neon .glow { animation: none; opacity: .8; }
   .neon .spark { display: none; }
-  .signature mask path, .tagline mask path { animation: none; }
+  .signature mask path { animation: none; }
+  .js .written mask path, .js .written.writing mask path { animation: none; stroke-dashoffset: 0; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 860px) {
+  .written { order: -1; width: 100%; }
+}
+@media (max-width: 520px) {
+  .written { flex-direction: column; align-items: center; }
+  .written svg + svg { margin-top: calc(var(--em) * -.32); }
 }
