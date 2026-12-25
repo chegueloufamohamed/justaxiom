@@ -203,34 +203,22 @@
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // The production showreel: plays while it is on screen, unless the visitor paused it.
-  // With reduced motion it waits for the play button.
+  // The production showreel plays and loops by itself while it is on screen, with no controls.
+  // Where a phone blocks that, or with reduced motion, a still picture shows. A tap starts or stops it.
   const showreel = stage => {
-    const video = stage.querySelector(".reel"), button = stage.querySelector(".play");
-    const wave = stage.querySelector(".wave"), head = stage.querySelector(".head"), time = stage.querySelector(".time");
-    const bars = Array.from({ length: 56 }, (_, i) => { const b = document.createElement("i"); b.style.height = 18 + 78 * Math.abs(Math.sin(i * .53) * Math.sin(i * .17 + 1) + .22 * Math.sin(i * 2.1)) + "%"; wave.append(b); return b; });
-    let wanted = !still.matches, visible = false, frame = 0;
+    const video = stage.querySelector(".reel");
+    let wanted = !still.matches, visible = false;
     video.muted = true;
-    const follow = () => {
-      const p = video.duration ? video.currentTime / video.duration : 0;
-      time.textContent = "00:" + String(Math.floor(video.currentTime)).padStart(2, "0");
-      head.style.left = p * 100 + "%";
-      bars.forEach((b, i) => b.classList.toggle("on", i / 56 < p));
-      frame = video.paused ? 0 : requestAnimationFrame(follow);
-    };
-    const label = () => {
-      stage.classList.toggle("playing", !video.paused);
-      button.setAttribute("aria-label", video.paused ? "Play the showreel" : "Pause the showreel");
-      if (!frame) follow();
-    };
     const sync = () => {
       if (!(wanted && visible)) return video.pause();
       if (!video.src) video.src = innerWidth < 700 ? video.dataset.small : video.dataset.large;
       video.play().catch(() => {});
     };
-    video.addEventListener("play", label);
-    video.addEventListener("pause", label);
-    button.addEventListener("click", () => { wanted = video.paused; sync(); });
+    video.addEventListener("playing", () => video.classList.add("started"));
+    video.addEventListener("click", () => { wanted = video.paused; sync(); });
+    // A phone that refused to start it may allow it after the first touch anywhere.
+    addEventListener("touchend", e => { if (e.target !== video && video.paused) sync(); }, { passive: true });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
     still.addEventListener("change", () => { if (still.matches) { wanted = false; sync(); } });
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .15 }).observe(stage);
   };

@@ -213,18 +213,13 @@ article li { padding-block: 9px; border-top: 1px solid var(--line); }
 .chart svg { width: 100%; overflow: visible; }
 .bar { display: block; height: 3px; margin-top: 9px; border-radius: 3px; background: rgb(160 180 255 / .22); overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, #35b6ff, #c77bff); transform-origin: 0 0; }
-.edit { display: flex; align-items: center; gap: 20px; }
-.reel { object-fit: cover; background: #030818; }
-.play { flex: none; align-self: center; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgb(160 180 255 / .4); border-radius: 50%; background: none; color: #fff; cursor: pointer; }
-.play:hover { background: rgb(160 180 255 / .16); }
-.play svg { width: 24px; fill: currentColor; }
-.play .stop, .playing .play .go { display: none; }
-.playing .play .stop { display: inline; }
-.readout .time { flex: none; width: 3em; font-size: 16px; color: var(--text); }
-.wave { position: relative; flex: 1; display: flex; align-items: center; gap: 2px; height: 48px; }
-.wave i { flex: 1; border-radius: 2px; background: rgb(160 180 255 / .3); }
-.wave i.on { background: linear-gradient(#35b6ff, #c77bff); }
-.head { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #fff; }
+/* The showreel has no controls. Until it really plays, the still behind it shows instead,
+   so a phone never puts its own play icon on it. */
+.picture:has(.reel) { background: #030818 url(assets/showreel.webp) center / cover; }
+.picture:has(.reel)::after { content: none; }
+.reel { object-fit: cover; opacity: 0; }
+.reel.started { opacity: 1; }
+.reel::-webkit-media-controls, .reel::-webkit-media-controls-start-playback-button { display: none !important; }
 
 .approach { padding-block: clamp(64px, 8vw, 120px); }
 .approach svg { width: 100%; height: clamp(80px, 10vw, 150px); margin-block: 8px 32px; }
