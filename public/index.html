@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -109,8 +109,7 @@
         <div class="words"><h3>Media production</h3><p>We plan, shoot and edit the pictures and films that show your business at its best.</p><ul><li>Video and photography</li><li>Short-form content</li><li>Motion graphics</li><li>Editing and post-production</li></ul></div>
         <div class="stage" data-scene="media">
           <!-- The showreel has no sound. It loads and plays only when this section comes into view. -->
-          <div class="picture"><video class="reel" width="1152" height="882" poster="assets/showreel.webp" data-large="assets/showreel.mp4?v=1" data-small="assets/showreel-small.mp4?v=1" muted loop playsinline preload="none" aria-label="Showreel of our production work, ending with the Just Axiom logo"></video></div>
-          <div class="readout"><button class="play" type="button" aria-label="Play the showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.5v13l10.5-6.5z"/><path class="stop" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg></button><div class="edit" aria-hidden="true"><span class="time digits">00:00</span><div class="wave"><span class="head"></span></div></div></div>
+          <div class="picture"><video class="reel" disablepictureinpicture disableremoteplayback width="1152" height="882" data-large="assets/showreel.mp4?v=1" data-small="assets/showreel-small.mp4?v=1" muted loop playsinline preload="none" aria-label="Showreel of our production work, ending with the Just Axiom logo"></video></div>
         </div>
       </article>
       <article>
@@ -161,7 +160,7 @@
     <a href="#main">Back to top</a>
   </footer>
 
-  <script src="scenes.js?v=2"></script>
+  <script src="scenes.js?v=3"></script>
   <script>
   {
     const root = document.documentElement;
