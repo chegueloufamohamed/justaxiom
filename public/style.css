@@ -199,7 +199,7 @@ article li { padding-block: 9px; border-top: 1px solid var(--line); }
 /* A photo, its moving layer, and a line of readings along the bottom. */
 .stage { position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(rgb(3 8 24 / .84), #030818); box-shadow: 0 0 0 1px var(--line), 0 40px 90px rgb(0 0 10 / .55); }
 .picture { position: relative; aspect-ratio: 1254 / 960; }
-.picture img, .over { position: absolute; inset: 0; width: 100%; height: 100%; }
+.picture img, .picture .reel, .over { position: absolute; inset: 0; width: 100%; height: 100%; }
 .picture::after { content: ""; position: absolute; inset: 84% 0 0; background: linear-gradient(#0000, #030818); }
 .over text { font-family: Outfit, system-ui, sans-serif; }
 .digits { font-variant-numeric: tabular-nums; }
@@ -214,7 +214,13 @@ article li { padding-block: 9px; border-top: 1px solid var(--line); }
 .bar { display: block; height: 3px; margin-top: 9px; border-radius: 3px; background: rgb(160 180 255 / .22); overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, #35b6ff, #c77bff); transform-origin: 0 0; }
 .edit { display: flex; align-items: center; gap: 20px; }
-.readout .time { flex: none; width: 6.2em; font-size: 16px; color: var(--text); }
+.reel { object-fit: cover; background: #030818; }
+.play { flex: none; align-self: center; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgb(160 180 255 / .4); border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.play:hover { background: rgb(160 180 255 / .16); }
+.play svg { width: 24px; fill: currentColor; }
+.play .stop, .playing .play .go { display: none; }
+.playing .play .stop { display: inline; }
+.readout .time { flex: none; width: 3em; font-size: 16px; color: var(--text); }
 .wave { position: relative; flex: 1; display: flex; align-items: center; gap: 2px; height: 48px; }
 .wave i { flex: 1; border-radius: 2px; background: rgb(160 180 255 / .3); }
 .wave i.on { background: linear-gradient(#35b6ff, #c77bff); }
