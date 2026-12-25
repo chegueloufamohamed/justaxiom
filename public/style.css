@@ -89,7 +89,7 @@ a { color: inherit; }
 .scrolled .top::before { opacity: 1; }
 
 /* Neon symbol: a glow behind it, a flicker, and a spark of light running through it.
-   Only opacity and position animate. Keep it small: large areas must not flash this often. */
+   Only opacity and position animate. Keep it under three flashes in any second. */
 .neon { --size: 40px; position: relative; display: block; height: var(--size); aspect-ratio: 244 / 144; }
 .neon .tube { position: relative; width: 100%; height: 100%; animation: tube 7s linear infinite; }
 .neon .glow {
@@ -100,7 +100,7 @@ a { color: inherit; }
   max-width: none;
   height: auto;
   translate: -50% -50%;
-  animation: glow 2s linear infinite;
+  animation: glow 7s linear infinite;
 }
 .neon .spark {
   position: absolute;
@@ -115,23 +115,24 @@ a { color: inherit; }
   inset: 0;
   background: linear-gradient(100deg, #0000 30%, rgb(190 240 255 / .95) 48%, #fff 52%, #0000 70%);
   transform: translateX(-110%);
-  animation: spark 3.5s 1.2s ease-in-out infinite;
+  animation: spark 3s .8s ease-in-out infinite;
 }
 .neon:hover .glow { scale: 1.15; }
-/* The symbol: two quick blinks, then one soft blink, every 7 seconds. */
+/* Two quick blinks as it switches on, a slow breath, then one soft blink. */
 @keyframes tube {
   0% { opacity: .2; } 1.5% { opacity: 1; } 5% { opacity: 1; }
   6% { opacity: .3; } 8% { opacity: .3; } 9.5% { opacity: 1; }
   61% { opacity: 1; } 62% { opacity: .4; } 64% { opacity: .4; } 65.5% { opacity: 1; }
   98% { opacity: 1; } 100% { opacity: .2; }
 }
-/* The glow has its own faster rhythm: three blinks every 2 seconds. */
 @keyframes glow {
-  0%, 4% { opacity: 0; } 7%, 19% { opacity: .9; }
-  20%, 24% { opacity: .05; } 27% { opacity: 1; } 45% { opacity: .65; } 59% { opacity: .9; }
-  60%, 64% { opacity: .05; } 67% { opacity: 1; } 84% { opacity: .65; } 98% { opacity: .95; } 100% { opacity: 0; }
+  0% { opacity: 0; } 1.5% { opacity: .9; } 5% { opacity: .8; }
+  6% { opacity: .05; } 8% { opacity: .05; } 9.5% { opacity: 1; }
+  24% { opacity: .55; } 42% { opacity: 1; } 61% { opacity: .65; }
+  62% { opacity: .1; } 64% { opacity: .1; } 65.5% { opacity: 1; }
+  82% { opacity: .6; } 98% { opacity: .95; } 100% { opacity: 0; }
 }
-@keyframes spark { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
+@keyframes spark { 0% { transform: translateX(-110%); } 40%, 100% { transform: translateX(110%); } }
 nav { display: flex; gap: clamp(0px, 2vw, 24px); }
 nav a { padding: 10px; text-decoration: none; color: var(--soft); }
 nav a:hover { color: #fff; }
