@@ -87,7 +87,52 @@ a { color: inherit; }
   pointer-events: none;
 }
 .scrolled .top::before { opacity: 1; }
-.top img { width: auto; height: 40px; }
+
+/* Neon symbol: a glow behind it, a flicker, and a spark of light running through it.
+   Only opacity and position animate. Keep it under three flashes in any second. */
+.neon { --size: 40px; position: relative; display: block; height: var(--size); aspect-ratio: 244 / 144; }
+.neon .tube { position: relative; width: 100%; height: 100%; animation: tube 7s linear infinite; }
+.neon .glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) * 436 / 144);
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  animation: glow 7s linear infinite;
+}
+.neon .spark {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url(assets/symbol.webp) center / 100% 100%;
+  mask: url(assets/symbol.webp) center / 100% 100%;
+}
+.neon .spark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #0000 30%, rgb(190 240 255 / .95) 48%, #fff 52%, #0000 70%);
+  transform: translateX(-110%);
+  animation: spark 3.5s 1.2s ease-in-out infinite;
+}
+.neon:hover .glow { scale: 1.15; }
+/* Two quick blinks as it switches on, a slow breath, then one soft blink. */
+@keyframes tube {
+  0% { opacity: .2; } 1.5% { opacity: 1; } 5% { opacity: 1; }
+  6% { opacity: .3; } 8% { opacity: .3; } 9.5% { opacity: 1; }
+  61% { opacity: 1; } 62% { opacity: .4; } 64% { opacity: .4; } 65.5% { opacity: 1; }
+  98% { opacity: 1; } 100% { opacity: .2; }
+}
+@keyframes glow {
+  0% { opacity: 0; } 1.5% { opacity: .9; } 5% { opacity: .8; }
+  6% { opacity: .05; } 8% { opacity: .05; } 9.5% { opacity: 1; }
+  24% { opacity: .55; } 42% { opacity: 1; } 61% { opacity: .65; }
+  62% { opacity: .1; } 64% { opacity: .1; } 65.5% { opacity: 1; }
+  82% { opacity: .6; } 98% { opacity: .95; } 100% { opacity: 0; }
+}
+@keyframes spark { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
 nav { display: flex; gap: clamp(0px, 2vw, 24px); }
 nav a { padding: 10px; text-decoration: none; color: var(--soft); }
 nav a:hover { color: #fff; }
@@ -182,7 +227,7 @@ footer {
   .services, .approach, .closing { padding-right: var(--gutter); }
 }
 @media (max-width: 600px) {
-  .top img { height: 34px; }
+  .neon { --size: 34px; }
   nav a { padding: 12px 7px; font-size: 15px; }
   article { grid-template-columns: minmax(0, 1fr); }
   article svg { width: 112px; }
@@ -191,5 +236,8 @@ footer {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .neon .tube, .neon .glow { animation: none; }
+  .neon .glow { opacity: .8; }
+  .neon .spark { display: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
