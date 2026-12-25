@@ -8,12 +8,18 @@
 :root {
   color-scheme: dark;
   --night: #020617;
-  --navy: #0a1024;
-  --line: #232b4a;
+  --line: rgb(150 170 255 / .18);
   --text: #f3f5ff;
-  --soft: #b4bcd8;
+  --soft: #c0c8e2;
   --sky: #35b6ff;
   --gutter: max(5vw, 20px);
+  --seen: 0;
+  --clear: 54%; /* the menu softens only the text side, never the ribbon */
+
+  /* Size and position of the scene picture (1586 x 992). The hero logo uses the
+     same numbers, so it always stands exactly on its reflection. */
+  --w: max(100vw, 160svh);
+  --y: calc((100svh - .6255 * var(--w)) / 2);
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -44,6 +50,15 @@ a { color: inherit; }
   padding-inline: max(var(--gutter), calc((100% - 1240px) / 2));
 }
 
+.scene { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; }
+.scene img { position: absolute; right: 0; top: var(--y); width: var(--w); max-width: none; height: auto; }
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(2 6 23 / .7), #0000 72px);
+}
+
 .top {
   position: sticky;
   top: 0;
@@ -53,34 +68,49 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 16px;
   height: 72px;
-  background: var(--night);
 }
+/* Softens text passing under the menu, and fades out so no bar edge shows. */
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -28px;
+  z-index: -1;
+  background: rgb(2 6 23 / .6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask: linear-gradient(#000 60%, #0000), linear-gradient(90deg, #000 var(--clear), #0000 calc(var(--clear) + 8%));
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 60%, #0000), linear-gradient(90deg, #000 var(--clear), #0000 calc(var(--clear) + 8%));
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.scrolled .top::before { opacity: 1; }
 .top img { width: auto; height: 40px; }
 nav { display: flex; gap: clamp(0px, 2vw, 24px); }
 nav a { padding: 10px; text-decoration: none; color: var(--soft); }
 nav a:hover { color: #fff; }
 
-/* The picture always fits the full width and is only trimmed top and bottom,
-   so its logo stays in the right half and the text in the left half. */
 .hero {
-  display: grid;
-  height: min(62.5vw, 100svh - 72px);
-}
-.hero picture, .intro { grid-area: 1 / 1; }
-.hero img {
-  width: 100%;
-  height: min(62.5vw, 100svh - 72px);
-  object-fit: cover;
-  object-position: 50% 45%;
-  animation: light 1.4s ease-out;
-}
-@keyframes light { from { opacity: 0; } }
-.intro {
   position: relative;
-  align-self: center;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  margin-top: -72px;
+  padding-block: 96px 32px;
 }
-.intro > * { width: calc(50% - 40px); }
-.intro h1 { font-size: clamp(34px, 3.7vw, 56px); margin-bottom: 20px; }
+.wordmark {
+  position: absolute;
+  right: calc(var(--w) * .0889);
+  top: calc(var(--y) + var(--w) * .3184);
+  width: calc(var(--w) * .413);
+  max-width: none;
+  height: auto;
+  opacity: calc(1 - 1.5 * var(--seen));
+}
+.intro > * { width: calc(50% - 56px); }
+.intro h1 { font-size: clamp(28px, 3.7vw, 56px); margin-bottom: 20px; }
 .intro p { color: var(--soft); font-size: 18px; }
 .button {
   display: inline-block;
@@ -94,33 +124,26 @@ nav a:hover { color: #fff; }
 }
 .button:hover { background: #cfe9ff; }
 
-.services { background: var(--navy); padding-block: clamp(64px, 8vw, 120px) clamp(32px, 4vw, 64px); }
+.services { padding-block: clamp(64px, 8vw, 120px) clamp(32px, 4vw, 64px); }
+/* On wide screens these sections stay left of the lit ribbon. */
+.services, .approach, .closing { padding-right: 38vw; }
 .services h2 { margin-bottom: clamp(24px, 3vw, 40px); }
 article {
   display: grid;
-  grid-template-columns: 190px 1.35fr 1fr;
-  gap: 20px clamp(32px, 5vw, 80px);
-  align-items: center;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px clamp(28px, 4vw, 64px);
   padding-block: clamp(32px, 3.6vw, 52px);
   border-top: 1px solid var(--line);
 }
 article p { margin-top: 10px; max-width: 46ch; color: var(--soft); }
-article li { padding-block: 3px; }
+article ul { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; }
 
-.approach { background: #fff; color: #0b1020; padding-block: clamp(64px, 8vw, 120px); }
-.approach :focus-visible { outline-color: #1a24d8; }
-.approach svg { width: 100%; height: clamp(90px, 16vw, 230px); margin-block: 8px 32px; }
+.approach { padding-block: clamp(64px, 8vw, 120px); }
+.approach svg { width: 100%; height: clamp(80px, 10vw, 150px); margin-block: 8px 32px; }
 .approach ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
-.approach p { margin-top: 10px; color: #454c66; }
+.approach p { margin-top: 10px; color: var(--soft); }
 
-.closing {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  align-items: center;
-  gap: clamp(32px, 6vw, 96px);
-  padding-block: clamp(56px, 7vw, 104px);
-}
-.closing img { width: 100%; height: auto; border-radius: 20px; }
+.closing { display: grid; align-items: center; min-height: 80svh; padding-block: clamp(64px, 8vw, 120px); }
 .closing p { margin-top: 20px; max-width: 48ch; color: var(--soft); font-size: 19px; }
 
 footer {
@@ -134,30 +157,39 @@ footer {
   font-size: 15px;
 }
 
-@media (max-width: 860px) {
-  .hero { display: block; height: auto; padding-bottom: 56px; }
-  .hero img {
-    height: auto;
-    max-height: 68svh;
-    object-position: 50% 85%;
-    -webkit-mask: linear-gradient(#000 86%, #0000);
-    mask: linear-gradient(#000 86%, #0000);
+/* Appearing on scroll. Without JavaScript everything is simply visible. */
+.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease-out, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.shown { opacity: 1; transform: none; }
+.approach li:nth-child(2) { transition-delay: .12s; }
+.approach li:nth-child(3) { transition-delay: .24s; }
+
+/* Tall and square screens: the scene sits at the top, the hero text stands on its
+   dark floor, and the scene dims while content scrolls over the ribbon. */
+@media (max-aspect-ratio: 3/2) {
+  :root {
+    --w: max(100vw, min(190vw, 110svh));
+    --y: 40px;
+    --clear: 100%;
   }
-  .intro { padding-top: 20px; }
-  .intro > * { width: auto; }
-  article { grid-template-columns: 120px minmax(0, 1fr); align-items: start; }
-  article ul { grid-column: 2; }
+  .scene img {
+    -webkit-mask: linear-gradient(#0000, #000 6% 76%, #0000);
+    mask: linear-gradient(#0000, #000 6% 76%, #0000);
+  }
+  .scene::after { background: linear-gradient(rgb(2 6 23 / .8), #0000 100px), rgb(2 6 23 / calc(var(--seen) * .76)); }
+  .hero { align-items: start; padding-top: calc(var(--y) + var(--w) * .4445 + 28px); padding-bottom: 56px; }
+  .intro > * { width: auto; max-width: 640px; }
+  .intro h1 { font-size: clamp(32px, 5vw, 48px); }
+  .services, .approach, .closing { padding-right: var(--gutter); }
 }
 @media (max-width: 600px) {
   .top img { height: 34px; }
-  .top { gap: 4px; }
   nav a { padding: 12px 7px; font-size: 15px; }
   article { grid-template-columns: minmax(0, 1fr); }
   article svg { width: 112px; }
   article ul { grid-column: 1; }
-  .approach ol, .closing { grid-template-columns: minmax(0, 1fr); }
+  .approach ol { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero img { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
