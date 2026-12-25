@@ -157,12 +157,12 @@ nav a:hover { color: #fff; }
   fill: none;
   stroke: #fff;
   stroke-dasharray: 1 2;
-  animation: write 1.5s .9s cubic-bezier(.45, .1, .4, 1) backwards;
+  animation: write 1.05s .7s cubic-bezier(.45, .1, .4, 1) backwards;
 }
-#pen-u path { animation-duration: .7s; animation-delay: 2.35s; }
-#pen-s path { animation-duration: .6s; animation-delay: 3s; }
-#pen-t path { animation-duration: .7s; animation-delay: 3.55s; }
-#pen-t path + path { animation-duration: .35s; animation-delay: 4.35s; }
+#pen-u path { animation-duration: .5s; animation-delay: 1.72s; }
+#pen-s path { animation-duration: .42s; animation-delay: 2.17s; }
+#pen-t path { animation-duration: .5s; animation-delay: 2.56s; }
+#pen-t path + path { animation-duration: .25s; animation-delay: 3.12s; }
 @keyframes write { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
 .intro > * { width: calc(50% - 76px); }
 .intro h1 { font-size: clamp(28px, 3.7vw, 56px); margin-bottom: 20px; }
@@ -232,7 +232,6 @@ footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
   gap: 8px 24px;
   padding-block: 28px;
   border-top: 1px solid var(--line);
@@ -245,14 +244,6 @@ footer {
 .js .reveal.shown { opacity: 1; transform: none; }
 .approach li:nth-child(2) { transition-delay: .12s; }
 .approach li:nth-child(3) { transition-delay: .24s; }
-
-/* The handwritten phrase in the footer. --em is the size of the writing. */
-.written { --em: 46px; display: flex; flex-wrap: wrap; justify-content: center; fill: #eceeff; }
-.written svg { flex: none; width: calc(var(--em) * var(--long)); overflow: visible; }
-.written g path { stroke: #eceeff; stroke-width: 9; }
-.written mask path { fill: none; stroke: #fff; stroke-dasharray: 1 2; }
-.js .written mask path { stroke-dashoffset: 1.01; }
-.js .written.writing mask path { stroke-dashoffset: 0; animation: write var(--for) var(--at) linear backwards; }
 
 /* Tall and square screens: the scene sits at the top, the hero text stands on its
    dark floor, and the scene dims while content scrolls over the ribbon. */
@@ -291,14 +282,5 @@ footer {
   .neon .glow { animation: none; opacity: .8; }
   .neon .spark { display: none; }
   .signature mask path { animation: none; }
-  .js .written mask path, .js .written.writing mask path { animation: none; stroke-dashoffset: 0; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-}
-
-@media (max-width: 860px) {
-  .written { order: -1; width: 100%; }
-}
-@media (max-width: 520px) {
-  .written { flex-direction: column; align-items: center; }
-  .written svg + svg { margin-top: calc(var(--em) * -.32); }
 }
