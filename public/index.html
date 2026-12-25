@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 
   <header class="top">
     <a class="neon" href="#main" aria-label="Axiom, back to top">
-      <img class="glow" src="assets/symbol-glow.webp" width="436" height="336" alt="">
+      <span class="halo"><img class="glow" src="assets/symbol-glow.webp" width="436" height="336" alt=""></span>
       <img class="tube" src="assets/symbol.webp" width="244" height="144" alt="Axiom">
       <span class="spark"></span>
     </a>
@@ -133,6 +133,37 @@
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("shown"); watcher.unobserve(e.target); }
     }, { rootMargin: "0px 0px -12% 0px" });
     for (const el of items) { el.classList.add("reveal"); watcher.observe(el); }
+
+    // The header symbol blinks like a failing old lamp: 2 blinks, then 4 or 5, then 2,
+    // then random bursts of 2 to 5, with uneven gaps. No more than two full blinks fall
+    // in any one second; the others are only faint dips.
+    const lamp = document.querySelector(".neon");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const between = (a, b) => a + Math.random() * (b - a);
+    const wait = ms => new Promise(done => setTimeout(done, ms));
+    const light = level => lamp.style.setProperty("--lamp", level.toFixed(2));
+    const flicker = async () => {
+      const opening = [2, Math.random() < .5 ? 4 : 5, 2];
+      let full = [];
+      await wait(900);
+      while (true) {
+        const blinks = opening.shift() ?? Math.floor(between(2, 6));
+        for (let i = 0; i < blinks && !still.matches; i++) {
+          const now = performance.now();
+          full = full.filter(t => now - t < 1050);
+          const strong = full.length < 2;
+          if (strong) full.push(now);
+          light(strong ? between(0, .2) : between(.68, .8));
+          // A long burst can end with the lamp nearly giving up.
+          await wait(strong && blinks > 3 && i === blinks - 1 ? between(250, 600) : between(50, 150));
+          light(between(.88, 1));
+          await wait(between(70, 330));
+        }
+        light(1);
+        await wait(between(900, 3600));
+      }
+    };
+    flicker();
   }
   </script>
 </body>
