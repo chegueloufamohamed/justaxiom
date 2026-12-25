@@ -29,4 +29,5 @@ jobs:
           FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          FTP_CERT_NAME: ftp.hstgr.io
         run: bash scripts/deploy.sh

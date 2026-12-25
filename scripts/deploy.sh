@@ -24,6 +24,18 @@ if [[ ! -f public/index.html && ! -f public/index.php ]]; then
   exit 1
 fi
 
+# Hostinger's certificate covers *.hstgr.io, not customer domains. Connect to the
+# same server under a hstgr.io name so the certificate is still fully checked.
+if [[ -n "${FTP_CERT_NAME:-}" ]]; then
+  ip="$(getent ahostsv4 "$server" | awk 'NR == 1 { print $1 }' || true)"
+  if [[ -z "$ip" ]]; then
+    echo "::error::The FTP server name could not be found."
+    exit 1
+  fi
+  echo "$ip $FTP_CERT_NAME" | sudo tee -a /etc/hosts >/dev/null
+  server="$FTP_CERT_NAME"
+fi
+
 export LFTP_PASSWORD
 if ! lftp --norc -c "
   set cmd:fail-exit true
