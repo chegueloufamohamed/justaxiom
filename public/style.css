@@ -55,7 +55,7 @@ a { color: inherit; }
   height: 72px;
   background: var(--night);
 }
-.top img { width: auto; height: 30px; }
+.top img { width: auto; height: 40px; }
 nav { display: flex; gap: clamp(0px, 2vw, 24px); }
 nav a { padding: 10px; text-decoration: none; color: var(--soft); }
 nav a:hover { color: #fff; }
@@ -149,7 +149,7 @@ footer {
   article ul { grid-column: 2; }
 }
 @media (max-width: 600px) {
-  .top img { height: 22px; }
+  .top img { height: 34px; }
   .top { gap: 4px; }
   nav a { padding: 12px 7px; font-size: 15px; }
   article { grid-template-columns: minmax(0, 1fr); }
